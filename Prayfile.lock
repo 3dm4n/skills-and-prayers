@@ -1,0 +1,20 @@
+prayfile_lock = "1"
+spec = "0.1"
+generated_by = "pray 1.27.1"
+manifest_hash = "sha256:42312f5c6fe27d6596ed1715be8313ad9da24c360a90081577cf2770772a4c09"
+source = []
+target = []
+managed_span = []
+
+[[package]]
+name = "3dm4n/permission-prompt-notification"
+version = "1.0.0"
+path = "./packages/permission-prompt-notification"
+tree_hash = "sha256:3ae4dc7b1eb2951b7edb61ae364effb9dd25ebdde2e1f994de912113eb255135"
+artifact_hash = "sha256:3ae4dc7b1eb2951b7edb61ae364effb9dd25ebdde2e1f994de912113eb255135"
+artifact = "path:./packages/permission-prompt-notification"
+exports = [
+    "hook",
+    "skill",
+]
+dependencies = []

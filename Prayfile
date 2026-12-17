@@ -1,0 +1,5 @@
+prayfile "1"
+
+publish "prayers", path: "prayers"
+
+pray "3dm4n/permission-prompt-notification", path: "packages/permission-prompt-notification"

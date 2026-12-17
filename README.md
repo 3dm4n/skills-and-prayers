@@ -1,2 +1,54 @@
 # skills-and-prayers
-Shared agent skills and prayers
+
+Shared agent skills and prayers: packages for [pray](https://github.com/kiskolabs/pray),
+each also usable as a plain skill folder without pray.
+
+## Use a package with pray
+
+```prayfile
+source "3dm4n", git: "https://github.com/3dm4n/skills-and-prayers.git"
+
+tree ".claude/skills" do
+  pray "3dm4n/permission-prompt-notification", "~> 1.0"
+end
+
+pray "3dm4n/permission-prompt-notification", "~> 1.0", file: ".claude/hooks/notify-permission-prompt.sh"
+```
+
+Then `pray plan`, `pray apply`, `pray verify`. Export selection follows the
+destination: skill folders in `tree`, whole files with `file:`. A package with
+more than one export of a kind needs `export:`.
+
+## Use a package without pray
+
+Every package keeps its skill under
+`packages/<name>/skills/<skill>/`. Copy that folder into your repo's
+`.claude/skills/` (or `.agents/skills/`); its `SKILL.md` says what else to
+copy or set up by hand.
+
+## Package catalog
+
+| Package | Exports | Summary |
+|---|---|---|
+| `3dm4n/permission-prompt-notification` | skill, file | Desktop notification when Claude Code waits on a permission prompt or for input |
+
+## Layout
+
+```text
+packages/<name>/          package source: <ns>-<name>.prayspec, README.md, skills/, exports
+prayers/v1/               published catalog (index, metadata, .praypkg artifacts)
+Prayfile                  publisher manifest: publish remote and the packages it publishes
+Makefile                  check, publish, release
+```
+
+## Maintaining
+
+Every published change bumps `spec.version` in the package's `.prayspec`.
+`make check` runs the package tests, shellcheck and a scan for home paths and
+email addresses; `make release` also publishes the catalog. Commit
+`prayers/v1/` with the change. Packages stay generic: no project, company or
+personal names, credentials, or repository-specific paths.
+
+## License
+
+[MIT](LICENSE)

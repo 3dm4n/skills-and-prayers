@@ -1,0 +1,62 @@
+{
+  "name": "3dm4n/permission-prompt-notification",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "artifact": "v1/artifacts/3dm4n/permission-prompt-notification/1.0.0/3dm4n-permission-prompt-notification-1.0.0.praypkg",
+      "artifact_hash": "sha256:62c3c65b02d86a865edcf25cf51f7498770421033bab676e99496cf73a4012d7",
+      "tree_hash": "sha256:3ae4dc7b1eb2951b7edb61ae364effb9dd25ebdde2e1f994de912113eb255135",
+      "yanked": false,
+      "targets": [],
+      "exports": [
+        "hook",
+        "skill"
+      ],
+      "signer": "3dm4n",
+      "published_at": 1797504375,
+      "signature": "sha256:78f9a2eac42926949a4f6b54eabede7558f1ac279403f2cea5bea3c5718143b9",
+      "derived_metadata": {
+        "summary": "Desktop notification when Claude Code waits on a permission prompt or for input — Notification hook script",
+        "topics": [
+          "claude",
+          "permission",
+          "prompt",
+          "notification",
+          "hooks"
+        ],
+        "categories": [
+          "general"
+        ],
+        "possible_effects": [
+          "improves package discovery"
+        ],
+        "embeddings": [
+          {
+            "model": "pray-hash-bucket-v1",
+            "vector": [
+              20,
+              14,
+              64,
+              21,
+              31,
+              12,
+              36,
+              25,
+              45,
+              43,
+              12,
+              17,
+              45,
+              58,
+              15,
+              54
+            ]
+          }
+        ],
+        "file_count": 4,
+        "character_count": 10013,
+        "token_count": 512
+      }
+    }
+  ]
+}

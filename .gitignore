@@ -1,0 +1,3 @@
+.pray
+/*.praypkg
+!prayers/v1/artifacts/**/*.praypkg
