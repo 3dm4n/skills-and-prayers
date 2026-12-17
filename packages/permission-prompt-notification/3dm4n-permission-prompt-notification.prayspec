@@ -1,0 +1,24 @@
+Package::Specification.new do |spec|
+  spec.name = "3dm4n/permission-prompt-notification"
+  spec.version = "1.0.0"
+  spec.summary = "Desktop notification when Claude Code waits on a permission prompt or for input"
+  spec.files = [
+    "README.md",
+    "skills/permission-prompt-notification/SKILL.md",
+    "skills/permission-prompt-notification/hooks/notify-permission-prompt.sh",
+    "skills/permission-prompt-notification/hooks/notify-permission-prompt.test.sh"
+  ]
+  spec.exports = {
+    "skill" => {
+      type: "folder",
+      path: "skills/permission-prompt-notification",
+      summary: "Set up and check the permission-prompt notification hook"
+    },
+    "hook" => {
+      type: "file",
+      path: "skills/permission-prompt-notification/hooks/notify-permission-prompt.sh",
+      default_path: ".claude/hooks/notify-permission-prompt.sh",
+      summary: "Notification hook script"
+    }
+  }
+end
