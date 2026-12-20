@@ -1,6 +1,6 @@
 Package::Specification.new do |spec|
   spec.name = "3dm4n/file-ticket"
-  spec.version = "1.0.0"
+  spec.version = "1.0.1"
   spec.summary = "File a Linear ticket with a What/Why body, an assessed priority and existing labels"
   spec.files = [
     "README.md",

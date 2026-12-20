@@ -25,7 +25,7 @@ be connected to a different workspace.
 4. **The body is two sections only**: What needs to be done, and Why. No file
    paths, stack traces, repro steps or options in it.
 5. **Technical detail goes in comments**, one per topic, after the ticket exists.
-6. **Never invent labels.** Only labels the team's `list_issue_labels` returns.
+6. **Never invent labels.** Only labels the team's `ListIssueLabels` returns.
 7. **No hardcoded IDs.** Teams, statuses and labels are looked up by name.
 8. **Explicit instructions win** over every default.
 
@@ -43,15 +43,17 @@ be connected to a different workspace.
 
 ### 1. Confirm workspace and team
 
-`GetCurrentUser` (rule 1), then `list_teams` if the team is not obvious from
-the request. If the project named does not exist
-(`list_projects`), ASK before creating the ticket without one.
+`GetCurrentUser` (rule 1); keep its user `id` for the assignee. Then
+`ListTeams` with a `query` if the team is not obvious from the request. Find
+the project's id with `SearchEntities` (`entityType: "Project"`); if the
+project named does not exist, ASK before creating the ticket without one.
 
 ### 2. Check for a duplicate
 
-`list_issues` with the team and a `query` of the ticket's key terms; try a
-second phrasing if the first finds nothing. An open ticket that covers it →
-stop and name it. One that covers part of it → ASK whether to comment there.
+`SearchEntities` with `entityType: "Issue"` and one or two `queries` of the
+ticket's key terms; try a second phrasing if the first finds nothing. An open
+ticket that covers it → stop and name it. One that covers part of it → ASK
+whether to comment there.
 
 ### 3. Write the title
 
@@ -86,18 +88,20 @@ State the chosen priority and a one-line reason in the report, not the ticket.
 
 ### 6. Pick the labels
 
-`list_issue_labels` for the team. At most one **type** label (Bug, Feature,
+`ListIssueLabels` with `view: {type: "Team", team: {key: ...}}` and
+`limit: 50` (the default is 25). At most one **type** label (Bug, Feature,
 Improvement, Chore — whichever exist) plus area labels that clearly apply;
 three at most. Skip a label the team does not have.
 
 ### 7. Create
 
-`save_issue` with `team`, `project`, `state`, `assignee`, `priority`, `labels`,
-`title`, `description`.
+`CreateIssue` with `team` (`{key}`), `project` (`{id}`), `state`
+(`{type: "backlog"}`), `assignee` (`{id}`), `priority`, `labels` (`{name}`
+each), `title`, `description`. Keep the returned issue id for the comments.
 
 ### 8. Add comments
 
-`save_comment`, one per topic, only for what the session actually established:
+`PostComment` with `target: {type: "Issue", id}`, one per topic, only for what the session actually established:
 technical detail (repo, paths, root cause, repro) and, when there is a real
 design fork, options with a recommendation. Skip when there is nothing beyond
 the body.
@@ -122,4 +126,4 @@ Labels: <labels> · Status: <status> · Comments: <count>
 | File before searching | Duplicates split the discussion |
 | Put paths, traces or options in the body | The body is for triage; detail belongs in comments |
 | Two type labels | They are mutually exclusive |
-| Invent a label | Only what `list_issue_labels` returns exists |
+| Invent a label | Only what `ListIssueLabels` returns exists |
