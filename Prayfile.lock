@@ -18,10 +18,10 @@ dependencies = []
 
 [[package]]
 name = "3dm4n/gh"
-version = "1.0.0"
+version = "1.0.1"
 path = "./packages/gh"
-tree_hash = "sha256:bc4a8cfd0e70170b86259dbda5d4c4f0b2bbfc1143a0e509825e18a9d313b1da"
-artifact_hash = "sha256:bc4a8cfd0e70170b86259dbda5d4c4f0b2bbfc1143a0e509825e18a9d313b1da"
+tree_hash = "sha256:d36c7cd4b9be77b61216537e298f2988a2b045305fce1c4e21d8ff706ad97022"
+artifact_hash = "sha256:d36c7cd4b9be77b61216537e298f2988a2b045305fce1c4e21d8ff706ad97022"
 artifact = "path:./packages/gh"
 exports = [
     "hook",
