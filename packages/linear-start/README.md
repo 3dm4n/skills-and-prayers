@@ -9,7 +9,8 @@ Progress, write the plan, then work through it.
 | `skill` | folder | `tree ".claude/skills"` |
 
 Goes with `3dm4n/file-ticket`, and with `3dm4n/jj` and `3dm4n/gh`, which the
-skill hands version control and the PR to. Tool names (`RetrieveEntities`,
+skill hands version control and the PR to, and `3dm4n/pr-description`, whose
+PR body folds the plan in. Tool names (`RetrieveEntities`,
 `UpdateIssue`, ...) are those of Linear's hosted MCP server,
 `https://mcp.linear.app/mcp`.
 

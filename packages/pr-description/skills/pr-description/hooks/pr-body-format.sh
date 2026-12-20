@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # PreToolUse(Bash): blocks `gh pr create` / `gh pr edit --body*` / `gh api .../pulls`
-# writes whose body is not in the format from .claude/skills/gh/SKILL.md.
+# writes whose body is not in the format from .claude/skills/pr-description/SKILL.md.
 #
 # Agents tend to reach for `gh pr create` without reading the command file; a
 # hook runs whether or not anyone remembered.
@@ -72,7 +72,7 @@ fi
 if [[ "$has_body" != true ]]; then
   # `gh pr edit --title ...` and friends leave the body alone.
   [[ "$kind" == create ]] || exit 0
-  echo "Blocked: gh pr create without --body / --body-file would fall back to an editor or --fill. Pass a body in the .claude/skills/gh/SKILL.md format." >&2
+  echo "Blocked: gh pr create without --body / --body-file would fall back to an editor or --fill. Pass a body in the .claude/skills/pr-description/SKILL.md format." >&2
   exit 2
 fi
 
@@ -92,7 +92,7 @@ grep -Eiq "${start}(#{1,6}[[:space:]]*|\*\*)Test plan" <<<"$BODY" && problems+=(
   [[ -n "$unread" ]] && printf 'Could not read %s, so the command text was checked instead; pass a literal path to an existing file.\n' "$unread"
   cat <<'MSG'
 
-Read .claude/skills/gh/SKILL.md and use its format:
+Read .claude/skills/pr-description/SKILL.md and use its format:
 
   ### Why?
   [the problem being solved - from the user, never fabricated]

@@ -1,6 +1,6 @@
 Package::Specification.new do |spec|
   spec.name = "3dm4n/jj"
-  spec.version = "1.0.0"
+  spec.version = "2.0.0"
   spec.summary = "Jujutsu (jj) version control skill: commits, bookmarks, push, signing retries, workspaces per agent"
   spec.files = [
     "README.md",
@@ -13,4 +13,5 @@ Package::Specification.new do |spec|
       summary: "Use jj for version control, with a workspace per parallel agent"
     }
   }
+  spec.add_dependency "3dm4n/commit-message", "~> 1.0"
 end

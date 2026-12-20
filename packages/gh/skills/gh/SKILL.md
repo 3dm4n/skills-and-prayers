@@ -25,11 +25,8 @@ docs do not exist here; check `gh <cmd> --help` before relying on one.
 
 ### Rules
 
-1. **Never fabricate intent.** When the why is unclear from the session, ASK.
-2. **Never list files** or narrate code changes. GitHub shows the diff.
-3. **No risks** unless the user named them. **No "Test plan" section.**
-4. No Claude attribution in the title or body.
-5. Do not write `#<number>` in prose unless the link is intended; it auto-links.
+Title and body follow the `pr-description` skill
+(`.claude/skills/pr-description/SKILL.md`); read it first.
 
 ### Steps
 
@@ -40,8 +37,8 @@ docs do not exist here; check `gh <cmd> --help` before relying on one.
 3. **Read the change.** Base is the default branch
    (`gh repo view --json defaultBranchRef`, read the name from the JSON).
    `jj log -r 'main@origin..@'` and `jj diff -r 'main@origin..@'`.
-4. **Find the plan.** Ticket id from the session or the bookmark →
-   `((pray:ticket_plan_path))`. None → omit the plan section.
+4. **Write the body** in the `pr-description` skill's format, with its plan
+   block.
 5. **Propose the title and body** and confirm with the user when the intent came
    from your reading rather than their words.
 6. **Create.** Write the body to a scratch file under the checkout's `tmp/`,
@@ -52,27 +49,6 @@ docs do not exist here; check `gh <cmd> --help` before relying on one.
    ```
 
    `--head` is required: jj leaves HEAD detached, so gh cannot infer the branch.
-
-### Body format
-
-```markdown
-### Why?
-
-[The problem being solved — from the user's explanation, not invented.]
-
-### How?
-
-[High-level approach in 1–2 sentences.]
-
-<details>
-<summary>Implementation Plan</summary>
-
-[Contents of ((pray:ticket_plan_path)). Omit the whole block if there is no plan.]
-
-</details>
-```
-
-Optional, only when the user discussed them: `### Decisions`, `### Risks`.
 
 ### Result
 

@@ -1,0 +1,16 @@
+Package::Specification.new do |spec|
+  spec.name = "3dm4n/issue-description"
+  spec.version = "1.0.0"
+  spec.summary = "Issue title, body and comments format: What/Why body, technical detail in comments"
+  spec.files = [
+    "README.md",
+    "skills/issue-description/SKILL.md"
+  ]
+  spec.exports = {
+    "skill" => {
+      type: "folder",
+      path: "skills/issue-description",
+      summary: "Write an issue title, What/Why body and detail comments"
+    }
+  }
+end

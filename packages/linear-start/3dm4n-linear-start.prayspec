@@ -1,6 +1,6 @@
 Package::Specification.new do |spec|
   spec.name = "3dm4n/linear-start"
-  spec.version = "1.0.1"
+  spec.version = "1.0.2"
   spec.summary = "Start a Linear ticket: fetch it with comments, mark it In Progress, write the plan, begin"
   spec.files = [
     "README.md",

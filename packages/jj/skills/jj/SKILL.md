@@ -22,7 +22,8 @@ If `.claude/skill-notes/jj.md` exists in this repository, read it first: its rul
 grep -E '^VCS=' .project-tooling.local 2>/dev/null || grep -E '^VCS=' .project-tooling
 ```
 
-`VCS=jj` → this skill. `VCS=git` → git, with the same commit conventions.
+`VCS=jj` → this skill. `VCS=git` → git, with the same commit conventions (the
+`commit-message` skill).
 
 ## Mental model
 
@@ -66,12 +67,8 @@ Why it is needed.'
 
 Write an apostrophe as `'\''` (`don'\''t`), or reword around it.
 
-- Conventional type prefix, or the Linear ticket id when there is one:
-  `feat:`, `fix:`, `docs:`, `build:`, `ci:`, `refactor:`, `style:`, `perf:`,
-  `test:`, `chore:`, `remove:` — or `<TICKET-ID>: Add …`.
-- Imperative mood ("Add", not "Added"). Body explains **why**; the diff shows what.
-- One concern per commit. No emojis. No exhaustive change lists.
-- **Never** Claude attribution (`Co-Authored-By: Claude`, "Generated with Claude Code").
+The format is the `commit-message` skill
+(`.claude/skills/commit-message/SKILL.md`); read it before writing the message.
 
 Show the result:
 

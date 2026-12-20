@@ -81,5 +81,5 @@ writing the plan.
 
 Work through the plan step by step. Run the relevant tests before each
 commit, not after every edit.
-Version control follows the `jj` skill; the PR follows the `gh` skill, which
-folds this plan into the PR body.
+Version control follows the `jj` skill; the PR follows the `gh` skill, and
+its body the `pr-description` skill, which folds this plan in.

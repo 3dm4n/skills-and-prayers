@@ -1,0 +1,24 @@
+Package::Specification.new do |spec|
+  spec.name = "3dm4n/pr-description"
+  spec.version = "1.0.0"
+  spec.summary = "Pull request title and body format (Why/How, the ticket plan), plus a hook that enforces it"
+  spec.files = [
+    "README.md",
+    "skills/pr-description/SKILL.md",
+    "skills/pr-description/hooks/pr-body-format.sh",
+    "skills/pr-description/hooks/pr-body-format.test.sh"
+  ]
+  spec.exports = {
+    "skill" => {
+      type: "folder",
+      path: "skills/pr-description",
+      summary: "Write a PR title and body with Why/How and the ticket plan"
+    },
+    "hook" => {
+      type: "file",
+      path: "skills/pr-description/hooks/pr-body-format.sh",
+      default_path: ".claude/hooks/pr-body-format.sh",
+      summary: "PreToolUse hook that blocks PR bodies without Why/How"
+    }
+  }
+end
