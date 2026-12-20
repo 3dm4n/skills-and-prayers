@@ -15,8 +15,9 @@ the way bash would, finds each jj, gh and configured call (chained, wrapped in
 `env`/`timeout`/`nice`/..., quoted or brace-split), and denies one that:
 
 - uses a jj or gh subcommand off its allowlist, such as `jj util exec`,
-  `jj config set`, `gh alias`, `gh extension`, `gh auth token`, or a user
-  alias (it can expand to anything);
+  `jj config set`, `jj config path` (it creates config files and folders),
+  `gh alias`, `gh extension`, `gh auth token`, or a user alias (it can expand
+  to anything);
 - passes `--config*` or `--tool` to jj;
 - names a path outside the root (`-R`, `workspace add`, gh file flags,
   `@file` fields), or a gh host other than github.com;
