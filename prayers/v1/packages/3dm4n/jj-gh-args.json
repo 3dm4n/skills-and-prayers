@@ -1,0 +1,65 @@
+{
+  "name": "3dm4n/jj-gh-args",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "artifact": "v1/artifacts/3dm4n/jj-gh-args/1.0.0/3dm4n-jj-gh-args-1.0.0.praypkg",
+      "artifact_hash": "sha256:e65a5904238f5e3b9f78e9bc2185b05f9a46db8f917065d29c7f3bedb0c47547",
+      "tree_hash": "sha256:18fedcd819d502767de7c23ccf3d8eab8f51998a450c7ca01f7f8a78dd62d0c8",
+      "yanked": false,
+      "targets": [],
+      "exports": [
+        "hook",
+        "skill"
+      ],
+      "signer": "3dm4n",
+      "published_at": 1797773841,
+      "signature": "sha256:8f823c9d60cf2b390901b7f86b349392a7592576c76cdb17a2534650ce774126",
+      "derived_metadata": {
+        "summary": "Hook that checks jj and gh arguments before they run outside the sandbox, plus a skill for it — PreToolUse hook that checks jj, gh and configured calls that run outside the sandbox",
+        "topics": [
+          "args",
+          "claude",
+          "hooks",
+          "call",
+          "hook"
+        ],
+        "categories": [
+          "general"
+        ],
+        "possible_effects": [
+          "improves package discovery"
+        ],
+        "possible_side_effects": [
+          "may change generated output or managed files"
+        ],
+        "embeddings": [
+          {
+            "model": "pray-hash-bucket-v1",
+            "vector": [
+              25,
+              23,
+              40,
+              16,
+              17,
+              23,
+              34,
+              62,
+              36,
+              56,
+              13,
+              31,
+              38,
+              36,
+              45,
+              17
+            ]
+          }
+        ],
+        "file_count": 7,
+        "character_count": 111371,
+        "token_count": 512
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 prayfile_lock = "1"
 spec = "0.1"
 generated_by = "pray 1.30.0"
-manifest_hash = "sha256:c1a40c18fb022fc32d02f8bae802bf69c9dca4d1c6c6aa01e45fc94e24706039"
+manifest_hash = "sha256:64a244cd8cdd69512019b1d2819cc615438a8b1faf08527871c7f03a670371d9"
 source = []
 target = []
 managed_span = []
@@ -37,6 +37,19 @@ tree_hash = "sha256:01b0da836872831018d2fe8783807ae93f308d65c1f4354dedb745673192
 artifact_hash = "sha256:01b0da836872831018d2fe8783807ae93f308d65c1f4354dedb745673192e5a7"
 artifact = "path:./packages/jj"
 exports = ["skill"]
+dependencies = []
+
+[[package]]
+name = "3dm4n/jj-gh-args"
+version = "1.0.0"
+path = "./packages/jj-gh-args"
+tree_hash = "sha256:18fedcd819d502767de7c23ccf3d8eab8f51998a450c7ca01f7f8a78dd62d0c8"
+artifact_hash = "sha256:18fedcd819d502767de7c23ccf3d8eab8f51998a450c7ca01f7f8a78dd62d0c8"
+artifact = "path:./packages/jj-gh-args"
+exports = [
+    "hook",
+    "skill",
+]
 dependencies = []
 
 [[package]]

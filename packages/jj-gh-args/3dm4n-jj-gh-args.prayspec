@@ -1,0 +1,27 @@
+Package::Specification.new do |spec|
+  spec.name = "3dm4n/jj-gh-args"
+  spec.version = "1.0.0"
+  spec.summary = "Hook that checks jj and gh arguments before they run outside the sandbox, plus a skill for it"
+  spec.files = [
+    "README.md",
+    "skills/jj-gh-args/SKILL.md",
+    "skills/jj-gh-args/hooks/jj-gh-args.sh",
+    "skills/jj-gh-args/hooks/jj-gh-args.rb",
+    "skills/jj-gh-args/hooks/main-protected.rb",
+    "skills/jj-gh-args/hooks/jj-gh-args.test.sh",
+    "skills/jj-gh-args/hooks/main-protected.test.sh"
+  ]
+  spec.exports = {
+    "skill" => {
+      type: "folder",
+      path: "skills/jj-gh-args",
+      summary: "What the jj-gh-args hook refuses, how to rewrite a denied call, and its setup"
+    },
+    "hook" => {
+      type: "file",
+      path: "skills/jj-gh-args/hooks/jj-gh-args.sh",
+      default_path: ".claude/hooks/jj-gh-args.sh",
+      summary: "PreToolUse hook that checks jj, gh and configured calls that run outside the sandbox"
+    }
+  }
+end

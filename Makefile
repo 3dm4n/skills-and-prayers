@@ -1,4 +1,4 @@
-.PHONY: help check-pray test shellcheck check-public check install plan verify publish release
+.PHONY: help check-pray test shellcheck rubycheck check-public check install plan verify publish release
 
 # Not a bare `pray`: on some setups that resolves to an older, unrelated gem.
 PRAY ?= $(HOME)/.cargo/bin/pray
@@ -10,8 +10,9 @@ SIGNER ?= 3dm4n
 help:
 	@echo "make test          run every package's *.test.sh"
 	@echo "make shellcheck    shellcheck every package shell script"
+	@echo "make rubycheck     ruby -wc every package Ruby file"
 	@echo "make check-public  scan packages for home paths and email addresses"
-	@echo "make check         test, shellcheck, check-public"
+	@echo "make check         test, shellcheck, rubycheck, check-public"
 	@echo "make install       resolve Prayfile.lock"
 	@echo "make plan          preview"
 	@echo "make verify        checksum and lock checks"
@@ -34,10 +35,17 @@ test:
 shellcheck:
 	git ls-files 'packages/*.sh' | xargs -r shellcheck -x -S warning
 
+rubycheck:
+	@status=0; \
+	for f in $$(git ls-files 'packages/*.rb'); do \
+		ruby -wc "$$f" >/dev/null || status=1; \
+	done; \
+	exit $$status
+
 check-public:
 	@! git grep -n -I -E '/(home|Users)/[a-z]|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}' -- packages README.md
 
-check: test shellcheck check-public
+check: test shellcheck rubycheck check-public
 
 install: check-pray
 	$(PRAY) --no-input install
