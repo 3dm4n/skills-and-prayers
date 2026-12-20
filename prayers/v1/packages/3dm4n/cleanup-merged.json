@@ -1,0 +1,65 @@
+{
+  "name": "3dm4n/cleanup-merged",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "artifact": "v1/artifacts/3dm4n/cleanup-merged/1.0.0/3dm4n-cleanup-merged-1.0.0.praypkg",
+      "artifact_hash": "sha256:6a9aec1a34740a81aa846fe619492a3a3866e9370cd17693e7872a7ed5bfcda4",
+      "tree_hash": "sha256:36f654c465979ef702dc7e2a173562940129fb61e0b7a57ffec2832dd1e82980",
+      "yanked": false,
+      "targets": [],
+      "exports": [
+        "script",
+        "skill"
+      ],
+      "signer": "3dm4n",
+      "published_at": 1797783862,
+      "signature": "sha256:ffaadbba979b58256f293eab23f6a0e99596d8f944e4f43ccb4892e79b0f08fa",
+      "derived_metadata": {
+        "summary": "Script and skill that delete a merged PR's remote branch and clean jj workspace — After a merge, delete the PR's remote branch and forget and delete its clean jj workspace",
+        "topics": [
+          "merged",
+          "cleanup",
+          "that",
+          "branch",
+          "checkout"
+        ],
+        "categories": [
+          "general"
+        ],
+        "possible_effects": [
+          "improves package discovery"
+        ],
+        "possible_side_effects": [
+          "may change generated output or managed files"
+        ],
+        "embeddings": [
+          {
+            "model": "pray-hash-bucket-v1",
+            "vector": [
+              23,
+              56,
+              34,
+              36,
+              34,
+              22,
+              9,
+              59,
+              33,
+              34,
+              8,
+              20,
+              36,
+              17,
+              33,
+              58
+            ]
+          }
+        ],
+        "file_count": 4,
+        "character_count": 37944,
+        "token_count": 512
+      }
+    }
+  ]
+}

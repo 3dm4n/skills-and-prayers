@@ -1,10 +1,23 @@
 prayfile_lock = "1"
 spec = "0.1"
 generated_by = "pray 1.30.0"
-manifest_hash = "sha256:43e985c6d1909d4c4f222cc2632a19001abb94f78818fd0957fc35161cce1649"
+manifest_hash = "sha256:190bd810f5b08c1a56f864e661c62bf6cf4ca2eb627c90be2039a52f276a42b9"
 source = []
 target = []
 managed_span = []
+
+[[package]]
+name = "3dm4n/cleanup-merged"
+version = "1.0.0"
+path = "./packages/cleanup-merged"
+tree_hash = "sha256:36f654c465979ef702dc7e2a173562940129fb61e0b7a57ffec2832dd1e82980"
+artifact_hash = "sha256:36f654c465979ef702dc7e2a173562940129fb61e0b7a57ffec2832dd1e82980"
+artifact = "path:./packages/cleanup-merged"
+exports = [
+    "script",
+    "skill",
+]
+dependencies = ["3dm4n/jj-gh-args"]
 
 [[package]]
 name = "3dm4n/commit-message"
@@ -104,3 +117,16 @@ exports = [
     "skill",
 ]
 dependencies = []
+
+[[package]]
+name = "3dm4n/refresh-main"
+version = "1.0.0"
+path = "./packages/refresh-main"
+tree_hash = "sha256:a5ff1908b6fcc69728f0f7dc81887c34d2a5654f7d31883dc10d23ebb2123317"
+artifact_hash = "sha256:a5ff1908b6fcc69728f0f7dc81887c34d2a5654f7d31883dc10d23ebb2123317"
+artifact = "path:./packages/refresh-main"
+exports = [
+    "script",
+    "skill",
+]
+dependencies = ["3dm4n/jj-gh-args"]
