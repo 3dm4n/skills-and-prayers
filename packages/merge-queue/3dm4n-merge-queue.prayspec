@@ -1,0 +1,28 @@
+Package::Specification.new do |spec|
+  spec.name = "3dm4n/merge-queue"
+  spec.version = "1.0.0"
+  spec.summary = "Script and /merge-pr skill that squash-merge named PRs in order, rebasing, pinning and cleaning up"
+  spec.files = [
+    "README.md",
+    "skills/merge-pr/SKILL.md",
+    "skills/merge-pr/bin/merge-queue.sh",
+    "skills/merge-pr/bin/merge-queue.test.sh"
+  ]
+  spec.exports = {
+    "skill" => {
+      type: "folder",
+      path: "skills/merge-pr",
+      summary: "/merge-pr: order the batch, run merge-queue, handle stops, close the Linear tickets"
+    },
+    "script" => {
+      type: "file",
+      path: "skills/merge-pr/bin/merge-queue.sh",
+      default_path: "usr/bin/merge-queue",
+      summary: "Merge the named PRs in order: verdict, rebase when behind, pinned squash merge, cleanup, one refresh"
+    }
+  }
+  spec.add_dependency "3dm4n/jj-gh-args", "~> 1.0"
+  spec.add_dependency "3dm4n/pr-ready", "~> 1.0"
+  spec.add_dependency "3dm4n/cleanup-merged", "~> 1.0"
+  spec.add_dependency "3dm4n/refresh-main", "~> 1.0"
+end

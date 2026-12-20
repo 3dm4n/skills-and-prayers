@@ -1,0 +1,65 @@
+{
+  "name": "3dm4n/merge-queue",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "artifact": "v1/artifacts/3dm4n/merge-queue/1.0.0/3dm4n-merge-queue-1.0.0.praypkg",
+      "artifact_hash": "sha256:60ccd0c179167978045456b9cafb726857328709b6f8df5d6f4064164fd8f88e",
+      "tree_hash": "sha256:e673f72ac03bd51b570e80f0dafe91d76c62da0607f20c23426c2437dfbcdf65",
+      "yanked": false,
+      "targets": [],
+      "exports": [
+        "script",
+        "skill"
+      ],
+      "signer": "3dm4n",
+      "published_at": 1797786714,
+      "signature": "sha256:1cfbb6750d351ec05122f8e46191dd7c9fe22fce2e754b0261bf716763892766",
+      "derived_metadata": {
+        "summary": "Script and /merge-pr skill that squash-merge named PRs in order, rebasing, pinning and cleaning up — Merge the named PRs in order: verdict, rebase when behind, pinned squash merge, cleanup, one refresh",
+        "topics": [
+          "merge",
+          "3dm4n",
+          "checkout",
+          "merged",
+          "pray"
+        ],
+        "categories": [
+          "general"
+        ],
+        "possible_effects": [
+          "improves package discovery"
+        ],
+        "possible_side_effects": [
+          "may change generated output or managed files"
+        ],
+        "embeddings": [
+          {
+            "model": "pray-hash-bucket-v1",
+            "vector": [
+              42,
+              47,
+              39,
+              26,
+              30,
+              18,
+              17,
+              44,
+              43,
+              21,
+              5,
+              22,
+              40,
+              36,
+              38,
+              44
+            ]
+          }
+        ],
+        "file_count": 4,
+        "character_count": 60378,
+        "token_count": 512
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 prayfile_lock = "1"
 spec = "0.1"
 generated_by = "pray 1.30.0"
-manifest_hash = "sha256:190bd810f5b08c1a56f864e661c62bf6cf4ca2eb627c90be2039a52f276a42b9"
+manifest_hash = "sha256:495233e716e96a28e599e07b7c89ea8238b7cace0a1923174b0d9beebb38cb9a"
 source = []
 target = []
 managed_span = []
@@ -93,6 +93,24 @@ exports = ["skill"]
 dependencies = []
 
 [[package]]
+name = "3dm4n/merge-queue"
+version = "1.0.0"
+path = "./packages/merge-queue"
+tree_hash = "sha256:e673f72ac03bd51b570e80f0dafe91d76c62da0607f20c23426c2437dfbcdf65"
+artifact_hash = "sha256:e673f72ac03bd51b570e80f0dafe91d76c62da0607f20c23426c2437dfbcdf65"
+artifact = "path:./packages/merge-queue"
+exports = [
+    "script",
+    "skill",
+]
+dependencies = [
+    "3dm4n/cleanup-merged",
+    "3dm4n/jj-gh-args",
+    "3dm4n/pr-ready",
+    "3dm4n/refresh-main",
+]
+
+[[package]]
 name = "3dm4n/permission-prompt-notification"
 version = "1.0.0"
 path = "./packages/permission-prompt-notification"
@@ -114,6 +132,19 @@ artifact_hash = "sha256:ce31c853ca54ccea0f945622133238494f1c65afc06519b5d0b39937
 artifact = "path:./packages/pr-description"
 exports = [
     "hook",
+    "skill",
+]
+dependencies = []
+
+[[package]]
+name = "3dm4n/pr-ready"
+version = "1.0.0"
+path = "./packages/pr-ready"
+tree_hash = "sha256:3bd5f264c2f1ada231bd0f5f96cecf16c6650b18b22dfcd630c2ce0bb245dba0"
+artifact_hash = "sha256:3bd5f264c2f1ada231bd0f5f96cecf16c6650b18b22dfcd630c2ce0bb245dba0"
+artifact = "path:./packages/pr-ready"
+exports = [
+    "script",
     "skill",
 ]
 dependencies = []
