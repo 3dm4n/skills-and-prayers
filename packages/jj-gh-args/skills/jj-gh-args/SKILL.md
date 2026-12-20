@@ -16,17 +16,20 @@ the way bash would, finds each jj, gh and configured call (chained, wrapped in
 
 - uses a jj or gh subcommand off its allowlist, such as `jj util exec`,
   `jj config set`, `jj config path` (it creates config files and folders),
-  `gh alias`, `gh extension`, `gh auth token`, or a user alias (it can expand
-  to anything);
-- passes `--config*` or `--tool` to jj;
+  `jj unsign`, `gh alias`, `gh extension`, `gh auth token`, or a user alias
+  (it can expand to anything);
+- passes `--config*` or `--tool` to jj, or `--key` or `--ignore-immutable`
+  to `jj sign` (`jj sign -r <revs>` is allowed everywhere, after the
+  protected-file check on the main checkout);
 - names a path outside the root (`-R`, `workspace add`, gh file flags,
   `@file` fields), or a gh host other than github.com;
 - carries a `VAR=value` prefix, env options, a `$` expansion, an unquoted glob
   or brace, a `$(...)`, or sits next to a function, alias or variable
   definition, or after a `cd`;
 - on the main checkout (the root itself) would load another revision's files:
-  only reads, `describe`/`commit`, bookmarks and tags, `git fetch`/`push` and
-  `workspace add|forget|rename`, `new` on `@` and `squash` into `@` run there,
+  only reads, `describe`/`commit`, `sign -r <revs>`, bookmarks and tags,
+  `git fetch`/`push` and `workspace add|forget|rename`, `new` on `@` and
+  `squash` into `@` run there,
   and `new <rev>` / `rebase -r @ -o <rev>` need `<rev>` as a full
   `commit_id(<hex>)` whose protected files (`.claude/settings.json`,
   hooks, skills, ...) match. Every call there first checks that those files on

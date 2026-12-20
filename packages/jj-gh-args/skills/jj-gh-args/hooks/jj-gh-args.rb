@@ -708,7 +708,7 @@ module JjGhArgs
     "edit" => LEAF, "evolog" => LEAF, "evolution-log" => LEAF, "help" => LEAF, "interdiff" => LEAF,
     "log" => LEAF, "metaedit" => LEAF, "new" => LEAF, "next" => LEAF, "parallelize" => LEAF,
     "prev" => LEAF, "rebase" => LEAF, "redo" => LEAF, "resolve" => LEAF, "restore" => LEAF,
-    "revert" => LEAF, "root" => LEAF, "show" => LEAF, "simplify-parents" => LEAF, "split" => LEAF,
+    "revert" => LEAF, "root" => LEAF, "show" => LEAF, "sign" => LEAF, "simplify-parents" => LEAF, "split" => LEAF,
     "squash" => LEAF, "status" => LEAF, "st" => LEAF, "undo" => LEAF, "version" => LEAF,
     "bookmark" => ANY, "b" => ANY, "operation" => ANY, "op" => ANY, "tag" => ANY,
     "config" => %w[get g list l].to_h { |s| [s, LEAF] },
@@ -789,6 +789,9 @@ module JjGhArgs
                     "folders. Read config with `jj config list` or `jj config get`, or ask the user to run it " \
                     "with `! jj ...`."
       end
+      if path == ["unsign"]
+        raise Deny, "jj unsign is not allowed: it drops commit signatures. Ask the user to run it with `! jj ...`."
+      end
       unless node.key?(name)
         why = path.length == 1 ? "it is not a known jj subcommand (a user alias can expand to anything; spell out the command)." : "only #{node.keys.join(", ")} are allowed here."
         deny_unknown!("jj", path, why)
@@ -796,8 +799,23 @@ module JjGhArgs
       node = node[name]
       i = p + 1
     end
+    check_sign!(texts) if path == ["sign"]
     targets = (repos.empty? ? [ctx[:cwd]] : repos).map { |r| jj_target(r, ctx) }
     check_main!(texts, path, words, ctx) if targets.include?(:main)
+  end
+
+  # Checks every word, after a bare -- too: denying more than clap would read is safe.
+  def check_sign!(texts)
+    texts.each do |t|
+      if t == "--key" || t.start_with?("--key=")
+        raise Deny, "jj sign --key is not allowed: signing uses the key set in jj config, which the user chooses. " \
+                    "Run `jj sign -r <revs>` without --key."
+      end
+      next unless t == "--ignore-immutable" || t.start_with?("--ignore-immutable=")
+
+      raise Deny, "jj sign --ignore-immutable is not allowed: it would re-sign commits already on the default " \
+                  "branch or pushed. Sign only your own mutable commits, such as -r 'trunk()..<bookmark>'."
+    end
   end
 
   # --- jj on the main checkout ---------------------------------------------------------
@@ -851,7 +869,7 @@ module JjGhArgs
     return :read if MAIN_READ.include?(key)
     return :keep if MAIN_KEEP.include?(key) || MAIN_POINTERS.include?(path.first)
 
-    { "new" => :new, "rebase" => :rebase, "squash" => :squash }[key]
+    { "new" => :new, "rebase" => :rebase, "squash" => :squash, "sign" => :sign }[key]
   end
 
   # Flags and positionals after the subcommand words, as [name or nil, value] pairs.
@@ -921,6 +939,7 @@ module JjGhArgs
            when :new then main_new_revs(opts, path)
            when :rebase then main_rebase_revs(opts, path)
            when :squash then main_squash!(opts, path)
+           when :sign then main_sign!(opts, path)
            end
     runner = MainProtected::Runner.new(ctx[:root])
     MainProtected.check_at(ctx[:root], runner)
@@ -964,6 +983,12 @@ module JjGhArgs
 
   def main_squash!(opts, path)
     main_only!(opts, %w[-m --message -u --use-destination-message -k --keep-emptied], path)
+    nil
+  end
+
+  # Signing never changes a tree, and descendants rebased onto a re-signed parent keep theirs.
+  def main_sign!(opts, path)
+    main_only!(opts, %w[-r --revision --revisions], path)
     nil
   end
 

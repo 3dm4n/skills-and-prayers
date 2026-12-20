@@ -58,10 +58,10 @@ dependencies = ["3dm4n/commit-message"]
 
 [[package]]
 name = "3dm4n/jj-gh-args"
-version = "1.0.1"
+version = "1.0.2"
 path = "./packages/jj-gh-args"
-tree_hash = "sha256:c7b34843fb5fd1252736583eea774623f36bb2ee08f1c1a5b7a44086050014e0"
-artifact_hash = "sha256:c7b34843fb5fd1252736583eea774623f36bb2ee08f1c1a5b7a44086050014e0"
+tree_hash = "sha256:4c966a7892292d70e78a26b29fddfc8c09abb8d3be2d02b3645eb66346077212"
+artifact_hash = "sha256:4c966a7892292d70e78a26b29fddfc8c09abb8d3be2d02b3645eb66346077212"
 artifact = "path:./packages/jj-gh-args"
 exports = [
     "hook",
