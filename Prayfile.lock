@@ -8,10 +8,10 @@ managed_span = []
 
 [[package]]
 name = "3dm4n/file-ticket"
-version = "1.0.0"
+version = "1.0.1"
 path = "./packages/file-ticket"
-tree_hash = "sha256:97af2b8c531f0448db5f31c2a3ba309e6154e44b3323229fb583bcde31fc2601"
-artifact_hash = "sha256:97af2b8c531f0448db5f31c2a3ba309e6154e44b3323229fb583bcde31fc2601"
+tree_hash = "sha256:6e7b0f495561412481084f6213559f7b9e807b7bbf3abab8bdda4eda88d2bdcf"
+artifact_hash = "sha256:6e7b0f495561412481084f6213559f7b9e807b7bbf3abab8bdda4eda88d2bdcf"
 artifact = "path:./packages/file-ticket"
 exports = ["skill"]
 dependencies = []
@@ -41,10 +41,10 @@ dependencies = []
 
 [[package]]
 name = "3dm4n/linear-start"
-version = "1.0.0"
+version = "1.0.1"
 path = "./packages/linear-start"
-tree_hash = "sha256:a4596fe3efb5e62dc7a66beb2b72b9e78a588769081753f2decd72d26a082b8a"
-artifact_hash = "sha256:a4596fe3efb5e62dc7a66beb2b72b9e78a588769081753f2decd72d26a082b8a"
+tree_hash = "sha256:7f5207ccc193209c8d12b887416365ad649f450ce8e61e34b92153760532a6b9"
+artifact_hash = "sha256:7f5207ccc193209c8d12b887416365ad649f450ce8e61e34b92153760532a6b9"
 artifact = "path:./packages/linear-start"
 exports = ["skill"]
 dependencies = []

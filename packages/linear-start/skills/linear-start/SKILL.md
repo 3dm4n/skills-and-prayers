@@ -20,19 +20,20 @@ be connected to a different workspace.
 First `GetCurrentUser`: its `organization.url` must be
 `((pray:linear_workspace_url))`; otherwise stop and tell the user.
 
-Then, in parallel:
-
-- `get_issue` with `includeRelations: true` — title, description, priority,
-  team, project, linked and blocking issues.
-- `list_comments` for the ticket — `get_issue` does not return comments, and
-  decisions made after the ticket was written often live only there. Page with
-  the cursor while `hasNextPage` is true.
+Then `RetrieveEntities` for the issue (`{type: "Issue", id: "<TICKET-ID>"}`)
+with a `selectByType` that asks for the full description, priority, team,
+project, relations (linked and blocking issues) and comments. The summary
+fields leave comments out, and decisions made after the ticket was written
+often live only there. A windowed list reports `page.hasMore`: fetch the next
+window with `offset` until it is false. Field names come from
+`DescribeEntityTypes`; unknown ones are rejected.
 
 ## 2. Mark it In Progress
 
-Statuses are per team: `list_issue_statuses` for the ticket's team, take the one
-named `In Progress` (or the first of type `started`), then `save_issue` with
-that `state`.
+Statuses are per team: `RetrieveEntities` for the ticket's team
+(`{type: "Team", id}`) with its `issueStates`, take the one named
+`In Progress` (or the first of type `started`), then `UpdateIssue` with the
+issue's `id` from step 1 and that `state` (`{id}`).
 
 ## 3. Summarise
 

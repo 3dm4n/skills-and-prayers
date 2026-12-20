@@ -8,7 +8,9 @@ pick only labels the team has, and put technical detail in comments.
 |---|---|---|
 | `skill` | folder | `tree ".claude/skills"` |
 
-Goes with `3dm4n/linear-start`, which starts work on a ticket.
+Goes with `3dm4n/linear-start`, which starts work on a ticket. Tool names
+(`SearchEntities`, `CreateIssue`, ...) are those of Linear's hosted MCP server,
+`https://mcp.linear.app/mcp`.
 
 ## Symbols
 
