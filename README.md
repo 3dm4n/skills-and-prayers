@@ -35,6 +35,7 @@ copy or set up by hand.
 | `3dm4n/gh` | skill, file | GitHub CLI for pull requests and CI, plus a hook that enforces the PR body format |
 | `3dm4n/file-ticket` | skill | File a Linear ticket with a What/Why body, an assessed priority and existing labels |
 | `3dm4n/linear-start` | skill | Start a Linear ticket: fetch it with comments, mark it In Progress, write the plan |
+| `3dm4n/jj-gh-args` | skill, file | Hook that checks jj and gh arguments before they run outside the sandbox, plus a skill for it |
 
 Some packages take per-project values as pray symbols (`((pray:<name>))`):
 declare each in the consumer's `Prayfile` `pray do` block, or pray fails the
@@ -53,7 +54,7 @@ Makefile                  check, publish, release
 ## Maintaining
 
 Every published change bumps `spec.version` in the package's `.prayspec`.
-`make check` runs the package tests, shellcheck and a scan for home paths and
+`make check` runs the package tests, shellcheck, `ruby -wc` and a scan for home paths and
 email addresses; `make release` also publishes the catalog. Commit
 `prayers/v1/` with the change. Packages stay generic: no project, company or
 personal names, credentials, or repository-specific paths.

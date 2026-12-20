@@ -22,5 +22,9 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Tests, shellcheck, public-content scan
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          ruby-version: "4.0"
+
+      - name: Tests, shellcheck, Ruby syntax, public-content scan
         run: make check

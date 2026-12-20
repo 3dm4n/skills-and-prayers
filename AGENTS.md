@@ -21,4 +21,6 @@ A public distribution repo for pray packages ("prayers") and plain skills.
   `make publish` (signer `3dm4n`), then commit `prayers/v1/` with the change.
 - Shell scripts: `#!/usr/bin/env bash`, `set -euo pipefail`,
   shellcheck-clean, a `*.test.sh` with fakes next to each script.
+- Ruby files: standard library only, `ruby -wc` clean (`make rubycheck`),
+  tested from a bash `*.test.sh`.
 - Comments: only what the code cannot say, one or two lines.
