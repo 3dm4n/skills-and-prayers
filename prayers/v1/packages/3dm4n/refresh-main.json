@@ -1,0 +1,65 @@
+{
+  "name": "3dm4n/refresh-main",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "artifact": "v1/artifacts/3dm4n/refresh-main/1.0.0/3dm4n-refresh-main-1.0.0.praypkg",
+      "artifact_hash": "sha256:6ded5616262ad28c420dd37ea5ed6439ba6cb98cc4d871fde33ff6945d897883",
+      "tree_hash": "sha256:a5ff1908b6fcc69728f0f7dc81887c34d2a5654f7d31883dc10d23ebb2123317",
+      "yanked": false,
+      "targets": [],
+      "exports": [
+        "script",
+        "skill"
+      ],
+      "signer": "3dm4n",
+      "published_at": 1797783862,
+      "signature": "sha256:704dbe773433e195ca19cbea4945624c9a269ae2bc59239dc00b166b2bbe0552",
+      "derived_metadata": {
+        "summary": "Script and skill that put a main checkout on a fresh change on the latest default branch without losing work — Fetch and move the main checkout (jj or git) onto the latest default branch",
+        "topics": [
+          "main",
+          "refresh",
+          "checkout",
+          "args",
+          "that"
+        ],
+        "categories": [
+          "testing"
+        ],
+        "possible_effects": [
+          "improves validation"
+        ],
+        "possible_side_effects": [
+          "may change generated output or managed files"
+        ],
+        "embeddings": [
+          {
+            "model": "pray-hash-bucket-v1",
+            "vector": [
+              31,
+              24,
+              45,
+              27,
+              26,
+              19,
+              44,
+              55,
+              27,
+              41,
+              8,
+              22,
+              38,
+              60,
+              31,
+              14
+            ]
+          }
+        ],
+        "file_count": 4,
+        "character_count": 35596,
+        "token_count": 512
+      }
+    }
+  ]
+}

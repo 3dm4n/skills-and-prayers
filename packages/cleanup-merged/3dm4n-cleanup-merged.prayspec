@@ -1,0 +1,25 @@
+Package::Specification.new do |spec|
+  spec.name = "3dm4n/cleanup-merged"
+  spec.version = "1.0.0"
+  spec.summary = "Script and skill that delete a merged PR's remote branch and clean jj workspace"
+  spec.files = [
+    "README.md",
+    "skills/cleanup-merged/SKILL.md",
+    "skills/cleanup-merged/bin/cleanup-merged.sh",
+    "skills/cleanup-merged/bin/cleanup-merged.test.sh"
+  ]
+  spec.exports = {
+    "skill" => {
+      type: "folder",
+      path: "skills/cleanup-merged",
+      summary: "When and how to run cleanup-merged, and what its refusals and kept cases mean"
+    },
+    "script" => {
+      type: "file",
+      path: "skills/cleanup-merged/bin/cleanup-merged.sh",
+      default_path: "usr/bin/cleanup-merged",
+      summary: "After a merge, delete the PR's remote branch and forget and delete its clean jj workspace"
+    }
+  }
+  spec.add_dependency "3dm4n/jj-gh-args", "~> 1.0"
+end

@@ -1,0 +1,25 @@
+Package::Specification.new do |spec|
+  spec.name = "3dm4n/refresh-main"
+  spec.version = "1.0.0"
+  spec.summary = "Script and skill that put a main checkout on a fresh change on the latest default branch without losing work"
+  spec.files = [
+    "README.md",
+    "skills/refresh-main/SKILL.md",
+    "skills/refresh-main/bin/refresh-main.sh",
+    "skills/refresh-main/bin/refresh-main.test.sh"
+  ]
+  spec.exports = {
+    "skill" => {
+      type: "folder",
+      path: "skills/refresh-main",
+      summary: "When and how to run refresh-main, and what each hold-back asks of the user"
+    },
+    "script" => {
+      type: "file",
+      path: "skills/refresh-main/bin/refresh-main.sh",
+      default_path: "usr/bin/refresh-main",
+      summary: "Fetch and move the main checkout (jj or git) onto the latest default branch"
+    }
+  }
+  spec.add_dependency "3dm4n/jj-gh-args", "~> 1.0"
+end
