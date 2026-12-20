@@ -78,10 +78,12 @@ fi
 
 start='(^|["'\''])[[:space:]]*'
 problems=()
-printf '%s\n' "$BODY" | grep -Eq "${start}### Why\?" || problems+=("missing ### Why?")
-printf '%s\n' "$BODY" | grep -Eq "${start}### How\?" || problems+=("missing ### How?")
-printf '%s\n' "$BODY" | grep -Eiq "${start}#{1,6}[[:space:]]*Summary" && problems+=("has a Summary heading")
-printf '%s\n' "$BODY" | grep -Eiq "${start}(#{1,6}[[:space:]]*|\*\*)Test plan" && problems+=("has a Test plan section")
+# A here-string, not a pipe: grep -q exits on its first match, and under
+# pipefail the writer's SIGPIPE on a large body would fail the check.
+grep -Eq "${start}### Why\?" <<<"$BODY" || problems+=("missing ### Why?")
+grep -Eq "${start}### How\?" <<<"$BODY" || problems+=("missing ### How?")
+grep -Eiq "${start}#{1,6}[[:space:]]*Summary" <<<"$BODY" && problems+=("has a Summary heading")
+grep -Eiq "${start}(#{1,6}[[:space:]]*|\*\*)Test plan" <<<"$BODY" && problems+=("has a Test plan section")
 
 [[ ${#problems[@]} -eq 0 ]] && exit 0
 

@@ -18,6 +18,12 @@ printf '%s\n' "$SUMMARY" >"$TMP/summary.md"
 printf '%s\n' "$TEST_PLAN" >"$TMP/test-plan.md"
 jq -n --arg b "$GOOD" '{body: $b}' >"$TMP/good.json"
 jq -n --arg b "$NO_HOW" '{body: $b}' >"$TMP/no-how.json"
+# Bodies far over a 64 KiB pipe buffer, headings first, so grep -q stops early.
+FILLER=$(for i in $(seq 1 6000); do printf 'Plan line %d of a long implementation plan.\n' "$i"; done)
+printf '%s\n\n%s\n' "$GOOD" "$FILLER" >"$TMP/large-good.md"
+printf '%s\n\n%s\n' "$NO_HOW" "$FILLER" >"$TMP/large-no-how.md"
+printf '%s\n\n%s\n' "$SUMMARY" "$FILLER" >"$TMP/large-summary.md"
+jq -n --rawfile b "$TMP/large-good.md" '{body: $b}' >"$TMP/large-good.json"
 
 # run <allow|deny> <command>
 run() {
@@ -91,6 +97,19 @@ run deny "gh api repos/o/r/pulls/19 -X PATCH -F body=@summary.md"
 run deny "gh api repos/o/r/pulls -f title=t -f head=x -f base=main -f body='Does a thing'"
 run allow "gh api -X PATCH repos/o/r/pulls/19 --input - < good.json"
 run deny "gh api --method PATCH repos/o/r/pulls/19 --input - < no-how.json"
+
+echo "# large bodies"
+if [[ $(wc -c <"$TMP/large-good.md") -gt 131072 ]]; then
+  printf 'ok - large body is over 128 KiB\n'
+else
+  FAILURES=$((FAILURES + 1)); printf 'not ok - large body is too small\n' >&2
+fi
+for _ in 1 2 3 4 5; do
+  run allow "gh pr create --title t --body-file large-good.md"
+  run allow "gh api -X PATCH repos/o/r/pulls/19 --input large-good.json"
+  run deny "gh pr edit 19 --body-file large-no-how.md"
+  run deny "gh pr edit 19 --body-file large-summary.md"
+done
 
 echo "# malformed payloads"
 for raw in "" "not json" "[]" '{"tool_input": {}}'; do
