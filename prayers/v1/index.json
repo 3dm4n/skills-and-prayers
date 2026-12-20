@@ -1,6 +1,10 @@
 {
   "spec": "prayfile-distribution-1",
   "packages": [
+    "3dm4n/file-ticket",
+    "3dm4n/gh",
+    "3dm4n/jj",
+    "3dm4n/linear-start",
     "3dm4n/permission-prompt-notification"
   ]
 }

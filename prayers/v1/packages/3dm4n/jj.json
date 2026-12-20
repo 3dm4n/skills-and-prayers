@@ -1,0 +1,66 @@
+{
+  "name": "3dm4n/jj",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "artifact": "v1/artifacts/3dm4n/jj/1.0.0/3dm4n-jj-1.0.0.praypkg",
+      "artifact_hash": "sha256:6bf4c8b978eb166385df013b0dc74d74478a7d7b039d48ed1a5c174a7f2250c6",
+      "tree_hash": "sha256:01b0da836872831018d2fe8783807ae93f308d65c1f4354dedb745673192e5a7",
+      "yanked": false,
+      "targets": [],
+      "exports": [
+        "skill"
+      ],
+      "signer": "3dm4n",
+      "published_at": 1797770610,
+      "signature": "sha256:ed97715e31940e0f82d602fa045053aa5c17b4e06a93efb91d2d3414adb9f876",
+      "derived_metadata": {
+        "summary": "Jujutsu (jj) version control skill: commits, bookmarks, push, signing retries, workspaces per agent — Use jj for version control, with a workspace per parallel agent",
+        "topics": [
+          "commit",
+          "bookmark",
+          "skill",
+          "claude",
+          "describe"
+        ],
+        "categories": [
+          "automation",
+          "security"
+        ],
+        "possible_effects": [
+          "surfaces trust-sensitive behavior",
+          "reduces manual steps"
+        ],
+        "possible_side_effects": [
+          "may change generated output or managed files"
+        ],
+        "embeddings": [
+          {
+            "model": "pray-hash-bucket-v1",
+            "vector": [
+              32,
+              25,
+              29,
+              24,
+              57,
+              55,
+              21,
+              43,
+              27,
+              21,
+              18,
+              32,
+              38,
+              34,
+              18,
+              38
+            ]
+          }
+        ],
+        "file_count": 2,
+        "character_count": 7993,
+        "token_count": 512
+      }
+    }
+  ]
+}

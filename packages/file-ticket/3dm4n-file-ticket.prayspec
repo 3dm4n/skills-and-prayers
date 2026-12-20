@@ -1,0 +1,16 @@
+Package::Specification.new do |spec|
+  spec.name = "3dm4n/file-ticket"
+  spec.version = "1.0.0"
+  spec.summary = "File a Linear ticket with a What/Why body, an assessed priority and existing labels"
+  spec.files = [
+    "README.md",
+    "skills/file-ticket/SKILL.md"
+  ]
+  spec.exports = {
+    "skill" => {
+      type: "folder",
+      path: "skills/file-ticket",
+      summary: "File a Linear ticket after a duplicate check"
+    }
+  }
+end

@@ -1,0 +1,64 @@
+{
+  "name": "3dm4n/linear-start",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "artifact": "v1/artifacts/3dm4n/linear-start/1.0.0/3dm4n-linear-start-1.0.0.praypkg",
+      "artifact_hash": "sha256:4e9de19450f3b6d1ffd4a2042798f304c858c326179ab07d364ba4e7d58aaa01",
+      "tree_hash": "sha256:a4596fe3efb5e62dc7a66beb2b72b9e78a588769081753f2decd72d26a082b8a",
+      "yanked": false,
+      "targets": [],
+      "exports": [
+        "skill"
+      ],
+      "signer": "3dm4n",
+      "published_at": 1797770695,
+      "signature": "sha256:67c26d0fb912458cf0a0d2eaca73e042a8d44f7033ad261153bf1e2a7b28a41e",
+      "derived_metadata": {
+        "summary": "Start a Linear ticket: fetch it with comments, mark it In Progress, write the plan, begin — Start work on a Linear ticket with a written plan",
+        "topics": [
+          "linear",
+          "ticket",
+          "plan",
+          "pray",
+          "skill"
+        ],
+        "categories": [
+          "general"
+        ],
+        "possible_effects": [
+          "improves package discovery"
+        ],
+        "possible_side_effects": [
+          "may change generated output or managed files"
+        ],
+        "embeddings": [
+          {
+            "model": "pray-hash-bucket-v1",
+            "vector": [
+              28,
+              28,
+              29,
+              23,
+              64,
+              19,
+              13,
+              23,
+              14,
+              14,
+              15,
+              16,
+              49,
+              15,
+              16,
+              41
+            ]
+          }
+        ],
+        "file_count": 2,
+        "character_count": 4016,
+        "token_count": 407
+      }
+    }
+  ]
+}

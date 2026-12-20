@@ -31,6 +31,15 @@ copy or set up by hand.
 | Package | Exports | Summary |
 |---|---|---|
 | `3dm4n/permission-prompt-notification` | skill, file | Desktop notification when Claude Code waits on a permission prompt or for input |
+| `3dm4n/jj` | skill | Jujutsu (jj) version control: commits, bookmarks, push, signing retries, a workspace per agent |
+| `3dm4n/gh` | skill, file | GitHub CLI for pull requests and CI, plus a hook that enforces the PR body format |
+| `3dm4n/file-ticket` | skill | File a Linear ticket with a What/Why body, an assessed priority and existing labels |
+| `3dm4n/linear-start` | skill | Start a Linear ticket: fetch it with comments, mark it In Progress, write the plan |
+
+Some packages take per-project values as pray symbols (`((pray:<name>))`):
+declare each in the consumer's `Prayfile` `pray do` block, or pray fails the
+render. Each package README lists its symbols. Without pray, replace them by
+hand after copying the skill folder.
 
 ## Layout
 
