@@ -1,10 +1,53 @@
 prayfile_lock = "1"
 spec = "0.1"
-generated_by = "pray 1.27.1"
-manifest_hash = "sha256:42312f5c6fe27d6596ed1715be8313ad9da24c360a90081577cf2770772a4c09"
+generated_by = "pray 1.30.0"
+manifest_hash = "sha256:c1a40c18fb022fc32d02f8bae802bf69c9dca4d1c6c6aa01e45fc94e24706039"
 source = []
 target = []
 managed_span = []
+
+[[package]]
+name = "3dm4n/file-ticket"
+version = "1.0.0"
+path = "./packages/file-ticket"
+tree_hash = "sha256:97af2b8c531f0448db5f31c2a3ba309e6154e44b3323229fb583bcde31fc2601"
+artifact_hash = "sha256:97af2b8c531f0448db5f31c2a3ba309e6154e44b3323229fb583bcde31fc2601"
+artifact = "path:./packages/file-ticket"
+exports = ["skill"]
+dependencies = []
+
+[[package]]
+name = "3dm4n/gh"
+version = "1.0.0"
+path = "./packages/gh"
+tree_hash = "sha256:bc4a8cfd0e70170b86259dbda5d4c4f0b2bbfc1143a0e509825e18a9d313b1da"
+artifact_hash = "sha256:bc4a8cfd0e70170b86259dbda5d4c4f0b2bbfc1143a0e509825e18a9d313b1da"
+artifact = "path:./packages/gh"
+exports = [
+    "hook",
+    "skill",
+]
+dependencies = []
+
+[[package]]
+name = "3dm4n/jj"
+version = "1.0.0"
+path = "./packages/jj"
+tree_hash = "sha256:01b0da836872831018d2fe8783807ae93f308d65c1f4354dedb745673192e5a7"
+artifact_hash = "sha256:01b0da836872831018d2fe8783807ae93f308d65c1f4354dedb745673192e5a7"
+artifact = "path:./packages/jj"
+exports = ["skill"]
+dependencies = []
+
+[[package]]
+name = "3dm4n/linear-start"
+version = "1.0.0"
+path = "./packages/linear-start"
+tree_hash = "sha256:a4596fe3efb5e62dc7a66beb2b72b9e78a588769081753f2decd72d26a082b8a"
+artifact_hash = "sha256:a4596fe3efb5e62dc7a66beb2b72b9e78a588769081753f2decd72d26a082b8a"
+artifact = "path:./packages/linear-start"
+exports = ["skill"]
+dependencies = []
 
 [[package]]
 name = "3dm4n/permission-prompt-notification"

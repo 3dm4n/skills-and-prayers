@@ -1,0 +1,65 @@
+{
+  "name": "3dm4n/gh",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "artifact": "v1/artifacts/3dm4n/gh/1.0.0/3dm4n-gh-1.0.0.praypkg",
+      "artifact_hash": "sha256:debca3182226c52156aa166e0826bc71927071208896232bbea5cccbbb96eb60",
+      "tree_hash": "sha256:bc4a8cfd0e70170b86259dbda5d4c4f0b2bbfc1143a0e509825e18a9d313b1da",
+      "yanked": false,
+      "targets": [],
+      "exports": [
+        "hook",
+        "skill"
+      ],
+      "signer": "3dm4n",
+      "published_at": 1797770475,
+      "signature": "sha256:275497530feeceebf67cd6dc015826b2c2c116e5d1191ab58c8f76f26443404e",
+      "derived_metadata": {
+        "summary": "GitHub CLI skill for pull requests and CI, plus a hook that enforces the PR body format — PreToolUse hook that blocks PR bodies without Why/How",
+        "topics": [
+          "body",
+          "plan",
+          "claude",
+          "bash",
+          "json"
+        ],
+        "categories": [
+          "general"
+        ],
+        "possible_effects": [
+          "improves package discovery"
+        ],
+        "possible_side_effects": [
+          "may change generated output or managed files"
+        ],
+        "embeddings": [
+          {
+            "model": "pray-hash-bucket-v1",
+            "vector": [
+              26,
+              26,
+              45,
+              47,
+              49,
+              25,
+              26,
+              38,
+              33,
+              34,
+              27,
+              25,
+              36,
+              21,
+              17,
+              37
+            ]
+          }
+        ],
+        "file_count": 4,
+        "character_count": 15987,
+        "token_count": 512
+      }
+    }
+  ]
+}

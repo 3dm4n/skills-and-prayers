@@ -1,0 +1,64 @@
+{
+  "name": "3dm4n/file-ticket",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "artifact": "v1/artifacts/3dm4n/file-ticket/1.0.0/3dm4n-file-ticket-1.0.0.praypkg",
+      "artifact_hash": "sha256:73e0454525e79fdfb495a6e9b259bb6f85db8c848a023769b934ed9dc8d2117a",
+      "tree_hash": "sha256:97af2b8c531f0448db5f31c2a3ba309e6154e44b3323229fb583bcde31fc2601",
+      "yanked": false,
+      "targets": [],
+      "exports": [
+        "skill"
+      ],
+      "signer": "3dm4n",
+      "published_at": 1797770695,
+      "signature": "sha256:04e35f3f47eb977fe38496b1af8f602b0eeb82f473fcb5270e0d8d221ce88869",
+      "derived_metadata": {
+        "summary": "File a Linear ticket with a What/Why body, an assessed priority and existing labels — File a Linear ticket after a duplicate check",
+        "topics": [
+          "linear",
+          "ticket",
+          "team",
+          "pray",
+          "workspace"
+        ],
+        "categories": [
+          "general"
+        ],
+        "possible_effects": [
+          "improves package discovery"
+        ],
+        "possible_side_effects": [
+          "may change generated output or managed files"
+        ],
+        "embeddings": [
+          {
+            "model": "pray-hash-bucket-v1",
+            "vector": [
+              36,
+              32,
+              35,
+              37,
+              65,
+              17,
+              10,
+              46,
+              15,
+              15,
+              31,
+              31,
+              44,
+              15,
+              26,
+              57
+            ]
+          }
+        ],
+        "file_count": 2,
+        "character_count": 6531,
+        "token_count": 512
+      }
+    }
+  ]
+}

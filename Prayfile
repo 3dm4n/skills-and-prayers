@@ -3,3 +3,7 @@ prayfile "1"
 publish "prayers", path: "prayers"
 
 pray "3dm4n/permission-prompt-notification", path: "packages/permission-prompt-notification"
+pray "3dm4n/jj", path: "packages/jj"
+pray "3dm4n/gh", path: "packages/gh"
+pray "3dm4n/file-ticket", path: "packages/file-ticket"
+pray "3dm4n/linear-start", path: "packages/linear-start"
