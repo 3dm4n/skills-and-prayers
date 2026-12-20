@@ -1,6 +1,6 @@
 Package::Specification.new do |spec|
   spec.name = "3dm4n/jj-gh-args"
-  spec.version = "1.0.1"
+  spec.version = "1.0.2"
   spec.summary = "Hook that checks jj and gh arguments before they run outside the sandbox, plus a skill for it"
   spec.files = [
     "README.md",
