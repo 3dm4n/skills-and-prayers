@@ -41,10 +41,10 @@ dependencies = []
 
 [[package]]
 name = "3dm4n/jj-gh-args"
-version = "1.0.0"
+version = "1.0.1"
 path = "./packages/jj-gh-args"
-tree_hash = "sha256:18fedcd819d502767de7c23ccf3d8eab8f51998a450c7ca01f7f8a78dd62d0c8"
-artifact_hash = "sha256:18fedcd819d502767de7c23ccf3d8eab8f51998a450c7ca01f7f8a78dd62d0c8"
+tree_hash = "sha256:c7b34843fb5fd1252736583eea774623f36bb2ee08f1c1a5b7a44086050014e0"
+artifact_hash = "sha256:c7b34843fb5fd1252736583eea774623f36bb2ee08f1c1a5b7a44086050014e0"
 artifact = "path:./packages/jj-gh-args"
 exports = [
     "hook",

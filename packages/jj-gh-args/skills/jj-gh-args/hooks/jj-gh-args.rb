@@ -711,7 +711,7 @@ module JjGhArgs
     "revert" => LEAF, "root" => LEAF, "show" => LEAF, "simplify-parents" => LEAF, "split" => LEAF,
     "squash" => LEAF, "status" => LEAF, "st" => LEAF, "undo" => LEAF, "version" => LEAF,
     "bookmark" => ANY, "b" => ANY, "operation" => ANY, "op" => ANY, "tag" => ANY,
-    "config" => %w[get g list l path p].to_h { |s| [s, LEAF] },
+    "config" => %w[get g list l].to_h { |s| [s, LEAF] },
     "file" => %w[show list annotate search chmod track untrack].to_h { |s| [s, LEAF] },
     "git" => {
       "fetch" => LEAF, "push" => LEAF, "import" => LEAF, "export" => LEAF, "root" => LEAF,
@@ -784,6 +784,11 @@ module JjGhArgs
       name = texts[p]
       path << name
       words << p
+      if path == ["config", "path"] || path == ["config", "p"]
+        raise Deny, "jj config #{name} is not allowed: with --repo or --workspace it creates config files and " \
+                    "folders. Read config with `jj config list` or `jj config get`, or ask the user to run it " \
+                    "with `! jj ...`."
+      end
       unless node.key?(name)
         why = path.length == 1 ? "it is not a known jj subcommand (a user alias can expand to anything; spell out the command)." : "only #{node.keys.join(", ")} are allowed here."
         deny_unknown!("jj", path, why)
@@ -830,7 +835,7 @@ module JjGhArgs
 
   MAIN_READ = ["", "log", "show", "diff", "status", "st", "evolog", "evolution-log", "interdiff", "help", "version",
                "root", "file show", "file list", "file annotate", "file search", "config get", "config g",
-               "config list", "config l", "config path", "config p", "op log", "op show", "op diff",
+               "config list", "config l", "op log", "op show", "op diff",
                "operation log", "operation show", "operation diff", "sparse list", "workspace list",
                "workspace root", "git root", "git remote list", "git colocation status"].freeze
   MAIN_KEEP = ["describe", "desc", "commit", "ci", "metaedit", "git fetch", "git push", "git import", "git export",
