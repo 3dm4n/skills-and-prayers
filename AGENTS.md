@@ -13,7 +13,8 @@ A public distribution repo for pray packages ("prayers") and plain skills.
   file goes inside the skill folder, or into its own package.
 - pray writes files without the executable bit, so a shipped script is run
   through its interpreter (`bash path/to/script.sh`), never directly.
-  Exception: `refresh-main` and `cleanup-merged` render to `usr/bin/<name>`,
+  Exception: `refresh-main`, `cleanup-merged`, `pr-ready` and `merge-queue`
+  render to `usr/bin/<name>`,
   which the consumer makes executable once and runs as that literal path,
   the form its sandbox exemption and the jj-gh-args hook match.
 - Public repo: no personal, company, project or customer names, email

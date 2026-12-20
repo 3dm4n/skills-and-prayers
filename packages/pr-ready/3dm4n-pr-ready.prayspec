@@ -1,0 +1,24 @@
+Package::Specification.new do |spec|
+  spec.name = "3dm4n/pr-ready"
+  spec.version = "1.0.0"
+  spec.summary = "Script and skill that say whether a PR can be squash-merged now: READY, BEHIND or NOT READY"
+  spec.files = [
+    "README.md",
+    "skills/pr-ready/SKILL.md",
+    "skills/pr-ready/bin/pr-ready.sh",
+    "skills/pr-ready/bin/pr-ready.test.sh"
+  ]
+  spec.exports = {
+    "skill" => {
+      type: "folder",
+      path: "skills/pr-ready",
+      summary: "When and how to run pr-ready, and what its verdicts and exit codes mean"
+    },
+    "script" => {
+      type: "file",
+      path: "skills/pr-ready/bin/pr-ready.sh",
+      default_path: "usr/bin/pr-ready",
+      summary: "Read-only verdict on one PR, with the merge command pinned to its head"
+    }
+  }
+end

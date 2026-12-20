@@ -1,0 +1,65 @@
+{
+  "name": "3dm4n/pr-ready",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "artifact": "v1/artifacts/3dm4n/pr-ready/1.0.0/3dm4n-pr-ready-1.0.0.praypkg",
+      "artifact_hash": "sha256:b68e0ba07568621f89cacbfe629246b58bac578f165c95fdb0df632f1b0f5618",
+      "tree_hash": "sha256:3bd5f264c2f1ada231bd0f5f96cecf16c6650b18b22dfcd630c2ce0bb245dba0",
+      "yanked": false,
+      "targets": [],
+      "exports": [
+        "script",
+        "skill"
+      ],
+      "signer": "3dm4n",
+      "published_at": 1797786714,
+      "signature": "sha256:e859ecef5308a5e69c52a7b8916de336de21166a1a39950810e1826125838bf6",
+      "derived_metadata": {
+        "summary": "Script and skill that say whether a PR can be squash-merged now: READY, BEHIND or NOT READY — Read-only verdict on one PR, with the merge command pinned to its head",
+        "topics": [
+          "ready",
+          "merge",
+          "repo",
+          "3dm4n",
+          "behind"
+        ],
+        "categories": [
+          "general"
+        ],
+        "possible_effects": [
+          "improves package discovery"
+        ],
+        "possible_side_effects": [
+          "may change generated output or managed files"
+        ],
+        "embeddings": [
+          {
+            "model": "pray-hash-bucket-v1",
+            "vector": [
+              30,
+              46,
+              66,
+              30,
+              25,
+              26,
+              12,
+              55,
+              41,
+              28,
+              24,
+              24,
+              31,
+              26,
+              20,
+              28
+            ]
+          }
+        ],
+        "file_count": 4,
+        "character_count": 24974,
+        "token_count": 512
+      }
+    }
+  ]
+}

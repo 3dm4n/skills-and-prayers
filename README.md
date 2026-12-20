@@ -43,6 +43,8 @@ copy or set up by hand.
 | `3dm4n/jj-gh-args` | skill, file | Hook that checks jj and gh arguments before they run outside the sandbox, plus a skill for it |
 | `3dm4n/refresh-main` | skill, file | Put the main checkout on a fresh change on the latest default branch without losing work; goes with `3dm4n/jj-gh-args` |
 | `3dm4n/cleanup-merged` | skill, file | After a merge, delete the PR's remote branch and its clean jj workspace; goes with `3dm4n/jj-gh-args` |
+| `3dm4n/pr-ready` | skill, file | Read-only verdict on whether a PR can be squash-merged now: READY, BEHIND or NOT READY |
+| `3dm4n/merge-queue` | skill, file | `/merge-pr`: squash-merge the named PRs in order, rebasing when behind, pinned to the checked head; goes with `3dm4n/jj-gh-args`, `3dm4n/pr-ready`, `3dm4n/cleanup-merged` and `3dm4n/refresh-main` |
 
 Some packages take per-project values as pray symbols (`((pray:<name>))`):
 declare each in the consumer's `Prayfile` `pray do` block, or pray fails the
