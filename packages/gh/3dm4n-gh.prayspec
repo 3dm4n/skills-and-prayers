@@ -1,24 +1,17 @@
 Package::Specification.new do |spec|
   spec.name = "3dm4n/gh"
-  spec.version = "1.0.1"
-  spec.summary = "GitHub CLI skill for pull requests and CI, plus a hook that enforces the PR body format"
+  spec.version = "2.0.0"
+  spec.summary = "GitHub CLI skill for pull requests and CI"
   spec.files = [
     "README.md",
-    "skills/gh/SKILL.md",
-    "skills/gh/hooks/pr-body-format.sh",
-    "skills/gh/hooks/pr-body-format.test.sh"
+    "skills/gh/SKILL.md"
   ]
   spec.exports = {
     "skill" => {
       type: "folder",
       path: "skills/gh",
       summary: "Open and update PRs, wait on CI and read failing logs with gh"
-    },
-    "hook" => {
-      type: "file",
-      path: "skills/gh/hooks/pr-body-format.sh",
-      default_path: ".claude/hooks/pr-body-format.sh",
-      summary: "PreToolUse hook that blocks PR bodies without Why/How"
     }
   }
+  spec.add_dependency "3dm4n/pr-description", "~> 1.0"
 end

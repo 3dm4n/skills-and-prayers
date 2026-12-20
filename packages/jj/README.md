@@ -1,15 +1,17 @@
 # 3dm4n/jj
 
 A skill for version control with [jj](https://github.com/jj-vcs/jj) (Jujutsu,
-colocated with git): the mental model, everyday commands, commit-message
-conventions, bookmarks and push, retries for 1Password commit signing, and a
+colocated with git): the mental model, everyday commands, writing commit
+messages, bookmarks and push, retries for 1Password commit signing, and a
 separate jj workspace for every agent that writes.
 
 | Export | Type | Destination |
 |---|---|---|
 | `skill` | folder | `tree ".claude/skills"` |
 
-Goes with `3dm4n/gh` (pull requests), and with `3dm4n/file-ticket` and
+The commit message conventions are in `3dm4n/commit-message`. jj depends on
+it, but pray renders only the packages a `Prayfile` names: list it next to
+jj. Goes with `3dm4n/gh` (pull requests), and with `3dm4n/file-ticket` and
 `3dm4n/linear-start` for Linear.
 
 The skill reads `VCS` from `.project-tooling`, then `.project-tooling.local`;
@@ -34,9 +36,15 @@ pray do
 end
 
 tree ".claude/skills" do
-  pray "3dm4n/jj", "~> 1.0"
+  pray "3dm4n/jj", "~> 2.0"
+  pray "3dm4n/commit-message", "~> 1.0"
 end
 ```
+
+## Upgrading from 1.x
+
+jj 1.x carried the commit message conventions. Add `3dm4n/commit-message` to
+the `Prayfile`'s tree.
 
 ## Project notes
 
@@ -46,4 +54,4 @@ repo has one. Put repository-specific rules there; they win over the skill.
 ## Without pray
 
 Copy `skills/jj/` into `.claude/skills/` and replace each `((pray:<symbol>))`
-in `SKILL.md` by hand.
+in `SKILL.md` by hand. Copy `3dm4n/commit-message`'s skill folder as well.

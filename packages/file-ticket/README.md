@@ -8,6 +8,10 @@ pick only labels the team has, and put technical detail in comments.
 |---|---|---|
 | `skill` | folder | `tree ".claude/skills"` |
 
+The title, body and comments format is in `3dm4n/issue-description`.
+file-ticket depends on it, but pray renders only the packages a `Prayfile`
+names: list it next to file-ticket.
+
 Goes with `3dm4n/linear-start`, which starts work on a ticket. Tool names
 (`SearchEntities`, `CreateIssue`, ...) are those of Linear's hosted MCP server,
 `https://mcp.linear.app/mcp`.
@@ -39,9 +43,15 @@ pray do
 end
 
 tree ".claude/skills" do
-  pray "3dm4n/file-ticket", "~> 1.0"
+  pray "3dm4n/file-ticket", "~> 2.0"
+  pray "3dm4n/issue-description", "~> 1.0"
 end
 ```
+
+## Upgrading from 1.x
+
+file-ticket 1.x carried the title, body and comments format. Add
+`3dm4n/issue-description` to the `Prayfile`'s tree.
 
 ## Project notes
 
@@ -52,4 +62,5 @@ skill.
 ## Without pray
 
 Copy `skills/file-ticket/` into `.claude/skills/` and replace each
-`((pray:<symbol>))` in `SKILL.md` by hand.
+`((pray:<symbol>))` in `SKILL.md` by hand. Copy `3dm4n/issue-description`'s
+skill folder as well.

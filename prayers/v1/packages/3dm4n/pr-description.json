@@ -1,0 +1,65 @@
+{
+  "name": "3dm4n/pr-description",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "artifact": "v1/artifacts/3dm4n/pr-description/1.0.0/3dm4n-pr-description-1.0.0.praypkg",
+      "artifact_hash": "sha256:9ff2d8e089822c4d4f7c844e7db1a40e50dd3b86b7adf19fae6aad783fd37c81",
+      "tree_hash": "sha256:ce31c853ca54ccea0f945622133238494f1c65afc06519b5d0b39937774f1068",
+      "yanked": false,
+      "targets": [],
+      "exports": [
+        "hook",
+        "skill"
+      ],
+      "signer": "3dm4n",
+      "published_at": 1797777152,
+      "signature": "sha256:cab02b720f7acdf0f49337212f537cf190f948becadeb80a71bc41bb9a8c9d7c",
+      "derived_metadata": {
+        "summary": "Pull request title and body format (Why/How, the ticket plan), plus a hook that enforces it — PreToolUse hook that blocks PR bodies without Why/How",
+        "topics": [
+          "body",
+          "plan",
+          "claude",
+          "description",
+          "format"
+        ],
+        "categories": [
+          "general"
+        ],
+        "possible_effects": [
+          "improves package discovery"
+        ],
+        "possible_side_effects": [
+          "may change generated output or managed files"
+        ],
+        "embeddings": [
+          {
+            "model": "pray-hash-bucket-v1",
+            "vector": [
+              20,
+              22,
+              42,
+              46,
+              52,
+              27,
+              34,
+              23,
+              27,
+              55,
+              22,
+              26,
+              35,
+              26,
+              17,
+              38
+            ]
+          }
+        ],
+        "file_count": 4,
+        "character_count": 13242,
+        "token_count": 512
+      }
+    }
+  ]
+}

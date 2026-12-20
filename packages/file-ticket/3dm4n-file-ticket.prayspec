@@ -1,6 +1,6 @@
 Package::Specification.new do |spec|
   spec.name = "3dm4n/file-ticket"
-  spec.version = "1.0.1"
+  spec.version = "2.0.0"
   spec.summary = "File a Linear ticket with a What/Why body, an assessed priority and existing labels"
   spec.files = [
     "README.md",
@@ -13,4 +13,5 @@ Package::Specification.new do |spec|
       summary: "File a Linear ticket after a duplicate check"
     }
   }
+  spec.add_dependency "3dm4n/issue-description", "~> 1.0"
 end

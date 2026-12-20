@@ -1,0 +1,64 @@
+{
+  "name": "3dm4n/issue-description",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "artifact": "v1/artifacts/3dm4n/issue-description/1.0.0/3dm4n-issue-description-1.0.0.praypkg",
+      "artifact_hash": "sha256:22d4831b1dd1cc776b4afaa660b9ba6e5ea7f7fb0fef259f922be3252c6a022d",
+      "tree_hash": "sha256:55314f0d9c6a87c93089c6a03bff054139e7b6e3dfc2d785c4b42b14677f1562",
+      "yanked": false,
+      "targets": [],
+      "exports": [
+        "skill"
+      ],
+      "signer": "3dm4n",
+      "published_at": 1797777152,
+      "signature": "sha256:cd57a7ade00881365267e38afa70091d7b69f336b936eb804668508c5b4decd6",
+      "derived_metadata": {
+        "summary": "Issue title, body and comments format: What/Why body, technical detail in comments — Write an issue title, What/Why body and detail comments",
+        "topics": [
+          "body",
+          "issue",
+          "description",
+          "comments",
+          "skill"
+        ],
+        "categories": [
+          "general"
+        ],
+        "possible_effects": [
+          "improves package discovery"
+        ],
+        "possible_side_effects": [
+          "may change generated output or managed files"
+        ],
+        "embeddings": [
+          {
+            "model": "pray-hash-bucket-v1",
+            "vector": [
+              7,
+              5,
+              24,
+              23,
+              29,
+              13,
+              9,
+              21,
+              10,
+              21,
+              20,
+              19,
+              26,
+              10,
+              9,
+              4
+            ]
+          }
+        ],
+        "file_count": 2,
+        "character_count": 2563,
+        "token_count": 250
+      }
+    }
+  ]
+}

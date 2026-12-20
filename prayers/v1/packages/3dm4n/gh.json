@@ -120,6 +120,65 @@
         "character_count": 17013,
         "token_count": 512
       }
+    },
+    {
+      "version": "2.0.0",
+      "artifact": "v1/artifacts/3dm4n/gh/2.0.0/3dm4n-gh-2.0.0.praypkg",
+      "artifact_hash": "sha256:0f83a7677c3805451f04e32deebcab6e40d2907506f91f2d9cc0d9069e54106f",
+      "tree_hash": "sha256:8a9065f8d0c98db3fd383056e0f062fd7ecd0b7a03cc9fcb3e842e61609adbc1",
+      "yanked": false,
+      "targets": [],
+      "exports": [
+        "skill"
+      ],
+      "signer": "3dm4n",
+      "published_at": 1797777152,
+      "signature": "sha256:53b11cf0cd1c64f04632e30589ebdb7aaa08027db80430579c190b6b2c08277f",
+      "derived_metadata": {
+        "summary": "GitHub CLI skill for pull requests and CI — Open and update PRs, wait on CI and read failing logs with gh",
+        "topics": [
+          "body",
+          "3dm4n",
+          "json",
+          "skill",
+          "description"
+        ],
+        "categories": [
+          "general"
+        ],
+        "possible_effects": [
+          "improves package discovery"
+        ],
+        "possible_side_effects": [
+          "may change generated output or managed files"
+        ],
+        "embeddings": [
+          {
+            "model": "pray-hash-bucket-v1",
+            "vector": [
+              27,
+              31,
+              41,
+              49,
+              26,
+              29,
+              23,
+              41,
+              27,
+              40,
+              30,
+              24,
+              37,
+              34,
+              20,
+              33
+            ]
+          }
+        ],
+        "file_count": 2,
+        "character_count": 6509,
+        "token_count": 512
+      }
     }
   ]
 }

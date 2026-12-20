@@ -21,13 +21,11 @@ be connected to a different workspace.
    must return `((pray:linear_workspace_url))`. Anything else → stop and tell
    the user.
 2. **Check for a duplicate** before writing anything.
-3. **Never fabricate intent.** If the why is unclear, ASK.
-4. **The body is two sections only**: What needs to be done, and Why. No file
-   paths, stack traces, repro steps or options in it.
-5. **Technical detail goes in comments**, one per topic, after the ticket exists.
-6. **Never invent labels.** Only labels the team's `ListIssueLabels` returns.
-7. **No hardcoded IDs.** Teams, statuses and labels are looked up by name.
-8. **Explicit instructions win** over every default.
+3. **Title, body and detail comments follow the `issue-description` skill**
+   (`.claude/skills/issue-description/SKILL.md`); read it first.
+4. **Never invent labels.** Only labels the team's `ListIssueLabels` returns.
+5. **No hardcoded IDs.** Teams, statuses and labels are looked up by name.
+6. **Explicit instructions win** over every default.
 
 ## Defaults
 
@@ -57,20 +55,11 @@ whether to comment there.
 
 ### 3. Write the title
 
-One sentence stating the problem or the change, naming the tool, skill, repo or
-flow it concerns. No `Bug:` prefix — the label carries that.
+Per the `issue-description` skill.
 
 ### 4. Write the body
 
-```markdown
-### What needs to be done
-
-[The outcome, in 1–3 sentences. What is true once this ticket is done.]
-
-### Why
-
-[The problem or need, in 1–3 sentences — from the user's explanation, not invented.]
-```
+Per the `issue-description` skill: What needs to be done, and Why.
 
 ### 5. Assess the priority
 
@@ -101,10 +90,9 @@ each), `title`, `description`. Keep the returned issue id for the comments.
 
 ### 8. Add comments
 
-`PostComment` with `target: {type: "Issue", id}`, one per topic, only for what the session actually established:
-technical detail (repo, paths, root cause, repro) and, when there is a real
-design fork, options with a recommendation. Skip when there is nothing beyond
-the body.
+`PostComment` with `target: {type: "Issue", id}`, one comment per topic, with
+what the `issue-description` skill says comments hold. Skip when there is
+nothing beyond the body.
 
 ### 9. Report
 
@@ -124,6 +112,5 @@ Labels: <labels> · Status: <status> · Comments: <count>
 |-------|-----|
 | Use another Linear server than `((pray:linear_mcp_server))` | It may be connected to a different workspace |
 | File before searching | Duplicates split the discussion |
-| Put paths, traces or options in the body | The body is for triage; detail belongs in comments |
 | Two type labels | They are mutually exclusive |
 | Invent a label | Only what `ListIssueLabels` returns exists |

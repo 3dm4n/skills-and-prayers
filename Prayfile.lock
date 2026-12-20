@@ -1,43 +1,60 @@
 prayfile_lock = "1"
 spec = "0.1"
 generated_by = "pray 1.30.0"
-manifest_hash = "sha256:64a244cd8cdd69512019b1d2819cc615438a8b1faf08527871c7f03a670371d9"
+manifest_hash = "sha256:43e985c6d1909d4c4f222cc2632a19001abb94f78818fd0957fc35161cce1649"
 source = []
 target = []
 managed_span = []
 
 [[package]]
-name = "3dm4n/file-ticket"
-version = "1.0.1"
-path = "./packages/file-ticket"
-tree_hash = "sha256:6e7b0f495561412481084f6213559f7b9e807b7bbf3abab8bdda4eda88d2bdcf"
-artifact_hash = "sha256:6e7b0f495561412481084f6213559f7b9e807b7bbf3abab8bdda4eda88d2bdcf"
-artifact = "path:./packages/file-ticket"
+name = "3dm4n/commit-message"
+version = "1.0.0"
+path = "./packages/commit-message"
+tree_hash = "sha256:ffc76b93fd44d95be87e35c35d68bd8dd207efd302884c737287f436fedf5be3"
+artifact_hash = "sha256:ffc76b93fd44d95be87e35c35d68bd8dd207efd302884c737287f436fedf5be3"
+artifact = "path:./packages/commit-message"
 exports = ["skill"]
 dependencies = []
 
 [[package]]
+name = "3dm4n/file-ticket"
+version = "2.0.0"
+path = "./packages/file-ticket"
+tree_hash = "sha256:b221275410554c0e4384e8affa3f6a6886225b008c7c89ae6648ffedbc25324e"
+artifact_hash = "sha256:b221275410554c0e4384e8affa3f6a6886225b008c7c89ae6648ffedbc25324e"
+artifact = "path:./packages/file-ticket"
+exports = ["skill"]
+dependencies = ["3dm4n/issue-description"]
+
+[[package]]
 name = "3dm4n/gh"
-version = "1.0.1"
+version = "2.0.0"
 path = "./packages/gh"
-tree_hash = "sha256:d36c7cd4b9be77b61216537e298f2988a2b045305fce1c4e21d8ff706ad97022"
-artifact_hash = "sha256:d36c7cd4b9be77b61216537e298f2988a2b045305fce1c4e21d8ff706ad97022"
+tree_hash = "sha256:8a9065f8d0c98db3fd383056e0f062fd7ecd0b7a03cc9fcb3e842e61609adbc1"
+artifact_hash = "sha256:8a9065f8d0c98db3fd383056e0f062fd7ecd0b7a03cc9fcb3e842e61609adbc1"
 artifact = "path:./packages/gh"
-exports = [
-    "hook",
-    "skill",
-]
+exports = ["skill"]
+dependencies = ["3dm4n/pr-description"]
+
+[[package]]
+name = "3dm4n/issue-description"
+version = "1.0.0"
+path = "./packages/issue-description"
+tree_hash = "sha256:55314f0d9c6a87c93089c6a03bff054139e7b6e3dfc2d785c4b42b14677f1562"
+artifact_hash = "sha256:55314f0d9c6a87c93089c6a03bff054139e7b6e3dfc2d785c4b42b14677f1562"
+artifact = "path:./packages/issue-description"
+exports = ["skill"]
 dependencies = []
 
 [[package]]
 name = "3dm4n/jj"
-version = "1.0.0"
+version = "2.0.0"
 path = "./packages/jj"
-tree_hash = "sha256:01b0da836872831018d2fe8783807ae93f308d65c1f4354dedb745673192e5a7"
-artifact_hash = "sha256:01b0da836872831018d2fe8783807ae93f308d65c1f4354dedb745673192e5a7"
+tree_hash = "sha256:02f1fe8bbc2ee9a72f6974a80bdd03719a7c34e7a2a5123f8658488c6fd0688c"
+artifact_hash = "sha256:02f1fe8bbc2ee9a72f6974a80bdd03719a7c34e7a2a5123f8658488c6fd0688c"
 artifact = "path:./packages/jj"
 exports = ["skill"]
-dependencies = []
+dependencies = ["3dm4n/commit-message"]
 
 [[package]]
 name = "3dm4n/jj-gh-args"
@@ -54,10 +71,10 @@ dependencies = []
 
 [[package]]
 name = "3dm4n/linear-start"
-version = "1.0.1"
+version = "1.0.2"
 path = "./packages/linear-start"
-tree_hash = "sha256:7f5207ccc193209c8d12b887416365ad649f450ce8e61e34b92153760532a6b9"
-artifact_hash = "sha256:7f5207ccc193209c8d12b887416365ad649f450ce8e61e34b92153760532a6b9"
+tree_hash = "sha256:6f9c4499b5578c9f7c80be122c9b3470f6b3c685798fb1a47d8d67b6a4571a9b"
+artifact_hash = "sha256:6f9c4499b5578c9f7c80be122c9b3470f6b3c685798fb1a47d8d67b6a4571a9b"
 artifact = "path:./packages/linear-start"
 exports = ["skill"]
 dependencies = []
@@ -69,6 +86,19 @@ path = "./packages/permission-prompt-notification"
 tree_hash = "sha256:3ae4dc7b1eb2951b7edb61ae364effb9dd25ebdde2e1f994de912113eb255135"
 artifact_hash = "sha256:3ae4dc7b1eb2951b7edb61ae364effb9dd25ebdde2e1f994de912113eb255135"
 artifact = "path:./packages/permission-prompt-notification"
+exports = [
+    "hook",
+    "skill",
+]
+dependencies = []
+
+[[package]]
+name = "3dm4n/pr-description"
+version = "1.0.0"
+path = "./packages/pr-description"
+tree_hash = "sha256:ce31c853ca54ccea0f945622133238494f1c65afc06519b5d0b39937774f1068"
+artifact_hash = "sha256:ce31c853ca54ccea0f945622133238494f1c65afc06519b5d0b39937774f1068"
+artifact = "path:./packages/pr-description"
 exports = [
     "hook",
     "skill",

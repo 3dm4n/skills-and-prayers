@@ -1,0 +1,64 @@
+{
+  "name": "3dm4n/commit-message",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "artifact": "v1/artifacts/3dm4n/commit-message/1.0.0/3dm4n-commit-message-1.0.0.praypkg",
+      "artifact_hash": "sha256:35717f1c69fbeb74aa8e110ba08bbbff04e574dd3db63128bfb6f3d971c2fcc6",
+      "tree_hash": "sha256:ffc76b93fd44d95be87e35c35d68bd8dd207efd302884c737287f436fedf5be3",
+      "yanked": false,
+      "targets": [],
+      "exports": [
+        "skill"
+      ],
+      "signer": "3dm4n",
+      "published_at": 1797777152,
+      "signature": "sha256:f540cd2d8b451132f479f62d4661a704d7ed2ab332066423b9ee9ff75db2b66b",
+      "derived_metadata": {
+        "summary": "Commit message conventions for any VCS: type prefix or ticket id, imperative mood, the why — Write a commit message in the shared conventions",
+        "topics": [
+          "commit",
+          "message",
+          "claude",
+          "skill",
+          "3dm4n"
+        ],
+        "categories": [
+          "general"
+        ],
+        "possible_effects": [
+          "improves package discovery"
+        ],
+        "possible_side_effects": [
+          "may change generated output or managed files"
+        ],
+        "embeddings": [
+          {
+            "model": "pray-hash-bucket-v1",
+            "vector": [
+              3,
+              5,
+              17,
+              11,
+              19,
+              23,
+              7,
+              15,
+              9,
+              9,
+              1,
+              19,
+              16,
+              7,
+              14,
+              9
+            ]
+          }
+        ],
+        "file_count": 2,
+        "character_count": 1925,
+        "token_count": 184
+      }
+    }
+  ]
+}

@@ -17,7 +17,9 @@ pray "3dm4n/permission-prompt-notification", "~> 1.0", file: ".claude/hooks/noti
 
 Then `pray plan`, `pray apply`, `pray verify`. Export selection follows the
 destination: skill folders in `tree`, whole files with `file:`. A package with
-more than one export of a kind needs `export:`.
+more than one export of a kind needs `export:`. pray locks a package's
+dependencies but renders only the packages the `Prayfile` names, so list
+each one (gh and its `3dm4n/pr-description`, for example).
 
 ## Use a package without pray
 
@@ -31,9 +33,12 @@ copy or set up by hand.
 | Package | Exports | Summary |
 |---|---|---|
 | `3dm4n/permission-prompt-notification` | skill, file | Desktop notification when Claude Code waits on a permission prompt or for input |
-| `3dm4n/jj` | skill | Jujutsu (jj) version control: commits, bookmarks, push, signing retries, a workspace per agent |
-| `3dm4n/gh` | skill, file | GitHub CLI for pull requests and CI, plus a hook that enforces the PR body format |
-| `3dm4n/file-ticket` | skill | File a Linear ticket with a What/Why body, an assessed priority and existing labels |
+| `3dm4n/jj` | skill | Jujutsu (jj) version control: commits, bookmarks, push, signing retries, a workspace per agent; goes with `3dm4n/commit-message` |
+| `3dm4n/commit-message` | skill | Commit message conventions for any VCS |
+| `3dm4n/gh` | skill | GitHub CLI for pull requests and CI; goes with `3dm4n/pr-description` |
+| `3dm4n/pr-description` | skill, file | Pull request title and body format, plus a hook that enforces it |
+| `3dm4n/file-ticket` | skill | File a Linear ticket with a What/Why body, an assessed priority and existing labels; goes with `3dm4n/issue-description` |
+| `3dm4n/issue-description` | skill | Issue title, What/Why body and detail comments format |
 | `3dm4n/linear-start` | skill | Start a Linear ticket: fetch it with comments, mark it In Progress, write the plan |
 | `3dm4n/jj-gh-args` | skill, file | Hook that checks jj and gh arguments before they run outside the sandbox, plus a skill for it |
 

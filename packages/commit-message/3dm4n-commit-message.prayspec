@@ -1,0 +1,16 @@
+Package::Specification.new do |spec|
+  spec.name = "3dm4n/commit-message"
+  spec.version = "1.0.0"
+  spec.summary = "Commit message conventions for any VCS: type prefix or ticket id, imperative mood, the why"
+  spec.files = [
+    "README.md",
+    "skills/commit-message/SKILL.md"
+  ]
+  spec.exports = {
+    "skill" => {
+      type: "folder",
+      path: "skills/commit-message",
+      summary: "Write a commit message in the shared conventions"
+    }
+  }
+end
